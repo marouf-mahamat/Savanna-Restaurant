@@ -1,8 +1,12 @@
 Nom provisoire : Savanna Restaurant
 
+
+
+Dashboard admin 
+
 Installer React router Dom
 
-utiliser les modules css
+
 
 Restaurant moderne africain proposant une cuisine locale et internationale dans un cadre élégant.
 
@@ -40,3 +44,96 @@ const dishes = [
     category: "Plats"
   }
 ];
+
+
+
+Imaginons que Savana Restaurant possède un restaurant physique et souhaite une application web permettant de :
+- présenter le restaurant ;
+- afficher le menu ;
+- gérer les catégories de plats ;
+- gérer les plats ;
+- gérer les clients ;
+- prendre des commandes ;
+- gérer les détails des commandes ;
+- calculer les montants ;
+- gérer les paiements ;
+- gérer les tables ;
+- gérer les réservations ;
+- gérer les employés ;
+- gérer les utilisateurs administrateurs ;
+- suivre les commandes en cuisine ;
+- gérer les stocks.
+
+
+1.1 Les acteurs
+Nous avons plusieurs acteurs.
+Client
+Le client peut :
+- consulter le menu ;
+- réserver une table ;
+- passer une commande ;
+- payer ;
+- consulter ses commandes.
+Serveur
+Le serveur peut :
+- prendre une commande ;
+- associer une commande à une table ;
+- modifier une commande ;
+- suivre son statut.
+Cuisinier
+Le cuisinier peut :
+- voir les commandes ;
+- voir les plats à préparer ;
+- changer le statut de préparation.
+Administrateur
+L'administrateur peut :
+- gérer les utilisateurs ;
+- gérer les plats ;
+- gérer les catégories ;
+- gérer les tables ;
+- gérer les réservations ;
+- gérer les commandes ;
+- gérer les stocks.
+
+
+Les entite :
+CLIENT
+EMPLOYE
+UTILISATEUR
+CATEGORIE
+PLAT
+TABLE_RESTAURANT
+RESERVATION
+COMMANDE
+LIGNE_COMMANDE
+PAIEMENT
+STOCK
+INGREDIENT
+PLAT_INGREDIENT
+
+
+
+
+
+
+
+
+## Cahier de charge.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

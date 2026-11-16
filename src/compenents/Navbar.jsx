@@ -1,38 +1,51 @@
 import React from "react";
-import { navlinks } from "../data/data.jsx";
-import { MenuIcon } from "lucide-react";
+import { Container } from "lucide-react";
+
 const Navbar = () => {
   return (
     <>
-      <nav className="fixed bg-transparent top-0 z-20 px-auto w-full transition-all duration-300">
-        <div className="flex items-center justify-between font-medium py-4 mx-auto max-w-7xl">
-          <a href="/">
-            Logo <img src="" alt="" />
-          </a>
-          <div className="hidden md:flex items-center gap-10">
-            {navlinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="hover:text-zinc-300 "
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-          <a
-            href=""
-            className="hidden md:block bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full transition"
-          >
-            Book a table
-          </a>
-          <button className="md:hidden bg-zinc-800 text-white p-2 rounded-b-md aspect-square">
-            <MenuIcon />
+      <div className="sticky top-0 z-50 w-full border-b transition-all duration-300     flex border-1 shadow-xl  backdrop-blur-xl border-gray-300 shadow-sm mt-8 rounded-2xl justify-center md:justify-between items-center p-4 ">
+        <a className="flex items-center" href="#">
+          <Container className="m-2" /> Savana Restaurant
+        </a>
+
+        <ul className="hidden md:flex space-x-4 ">
+          <li>
+            <a
+              href="#accueil"
+              className="btn  hover:bg-orange-500 transition duration-600 rounded-md  btn-sm btn-ghost text-[15px]"
+            >
+              Accueil
+            </a>
+          </li>
+          <li>
+            <a
+              href="#a-propos"
+              className="btn rounded-md  hover:bg-orange-500 transition duration-600 btn-sm btn-ghost text-[15px]"
+            >
+              Menu
+            </a>
+          </li>
+          <li>
+            <a
+              href="#services"
+              className="btn rounded-md btn-sm  hover:bg-orange-500 transition duration-600 btn-ghost text-[15px]"
+            >
+              A propos
+            </a>
+          </li>
+          <li>
+            <a
+              href="#contact"
+              className="btn btn-sm  hover:text-white  hover:bg-orange-500 transition duration-600 rounded-md btn-ghost text-[15px]"
+            >
+              Contact
+            </a>
+          </li>
+          <button className="btn btn-sm text-white rounded-md bg-orange-500 transition duration-600  text-[15px]">
+            Commander
           </button>
-        </div>
-      </nav>
-      <div>
-        <div className="flex flex-col items-center space-y-6 font-medium"></div>
+        </ul>
       </div>
     </>
   );
