@@ -5,7 +5,7 @@ import Home from "./compenents/Home";
 export default function App() {
   return (
     <>
-      <div className=" md:px-[4%]">
+      <div>
         <Navbar />
         <Home />
       </div>
