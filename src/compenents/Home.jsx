@@ -91,8 +91,9 @@ const Home = () => {
         </div>
       </section>
       <section className="px-[8%]">
-        <h2 className="text-24">Nos spécialités</h2>
+        <h2 >Nos spécialités</h2>
         <p>Decouvrer nos plats les plus populaires</p>
+        
       </section>
     </>
   );

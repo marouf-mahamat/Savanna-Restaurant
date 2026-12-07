@@ -1,12 +1,15 @@
 Nom provisoire : Savanna Restaurant
 
-
-
 Dashboard admin 
 
 Installer React router Dom
 
 
+
+*Section a ajouter : 
+*A propos de savana restaurant 
+*Dans le menu il aura chaque plat par categorie
+*Feedback et nombre d'etoile
 
 Restaurant moderne africain proposant une cuisine locale et internationale dans un cadre élégant.
 
