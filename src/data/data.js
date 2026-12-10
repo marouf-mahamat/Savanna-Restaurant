@@ -1,4 +1,4 @@
-const dishes = [
+export const cardishes = [
   {
     id: 1,
     name: "Poulet braisé",
@@ -282,7 +282,7 @@ const dishes = [
   },
 ];
 
-const testimonials = [
+export const testimonials = [
   {
     id: 1,
     name: "Aminatou Bello",
@@ -452,6 +452,7 @@ const testimonials = [
     verified: true,
   },
 ];
+
 const gallery = [
   {
     id: 1,

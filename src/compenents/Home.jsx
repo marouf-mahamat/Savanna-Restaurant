@@ -1,4 +1,7 @@
 import React from "react";
+
+import DishesCard from "./DishesCard";
+
 import {
   ArrowRight,
   CalendarDays,
@@ -9,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import heroImg from "../assets/images/plat2.png";
+import { div } from "motion/react-client";
 
 const features = [
   { icon: ChefHat, label: "Cuisine authentique" },
@@ -90,11 +94,12 @@ const Home = () => {
           </ul>
         </div>
       </section>
-      <section className="px-[8%]">
+      <section className="py-10 px-[8%]">
         <h2 className="text-6xl p-4 "> Nos spécialités </h2>
         <p className="text-3xl px-4">Decouvrer nos plats les plus populaires</p>
-        <div></div>
+        <DishesCard />
       </section>
+      <section>Apropos de savana restaurant</section>
     </>
   );
 };
