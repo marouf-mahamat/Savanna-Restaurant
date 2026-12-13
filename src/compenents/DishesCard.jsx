@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import { cardishes } from "../data/data.js";
-import heroImg from "../assets/images/plat2.png";
+import heroImg from "../assets/images/plat6.jpg";
 
 const DishesCard = () => {
   const [showAll, setShowAll] = useState(false);

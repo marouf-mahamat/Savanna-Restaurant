@@ -99,7 +99,9 @@ const Home = () => {
         <p className="text-3xl px-4">Decouvrer nos plats les plus populaires</p>
         <DishesCard />
       </section>
-      <section>Apropos de savana restaurant</section>
+      <section id="apropos" className="scroll-mt-28">
+        {/* Contenu de ta section À propos */}
+      </section>
     </>
   );
 };
