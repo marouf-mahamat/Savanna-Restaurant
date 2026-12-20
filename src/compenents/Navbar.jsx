@@ -109,7 +109,7 @@ const Navbar = () => {
     ${isActive ? "text-[#C08A00]" : "text-[#211B12]"}`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-[8%] lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-[8%] lg:px-[6%]">
       <div className="mx-auto max-w-7xl pt-4 sm:pt-5">
         {/* NAVBAR */}
         <nav
@@ -185,7 +185,7 @@ const Navbar = () => {
 
             <Link
               to="/reservation"
-              className="ml-2 inline-flex items-center justify-center rounded-full bg-[#C08A00] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#17130D]"
+              className="ml-2 inline-flex items-center justify-center rounded-md bg-[#C08A00] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#17130D]"
             >
               Réserver
             </Link>

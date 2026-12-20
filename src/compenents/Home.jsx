@@ -26,7 +26,6 @@ const features = [
 const Home = () => {
   return (
     <main className="w-full overflow-x-hidden">
-      {/* ================= HERO ================= */}
       <section
         id="accueil"
         className="relative flex min-h-[760px] flex-col justify-center overflow-hidden bg-black pt-24 sm:min-h-[820px] lg:min-h-screen lg:pt-20"
@@ -57,10 +56,10 @@ const Home = () => {
               africaines.
             </p>
 
-            <div className="mt-7 flex w-full flex-col gap-3 min-[480px]:flex-row sm:mt-9 sm:gap-4">
+            <div className="mt-7 flex w-full flex-col gap-3 min-[480px]:flex-row sm:mt-9 pb-[70px] sm:gap-4">
               <Link
                 to="/menu"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FDB913] px-5 py-3 text-center text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-white sm:px-7 sm:text-base"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#FDB913] px-5 py-3 text-center text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-white sm:px-7 sm:text-base"
               >
                 <UtensilsCrossed size={18} />
                 Découvrez nos plats
@@ -69,7 +68,7 @@ const Home = () => {
 
               <Link
                 to="/reservation"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#FDB913] px-5 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#FDB913] hover:text-black sm:px-7 sm:text-base"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-[#FDB913] px-5 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#FDB913] hover:text-black sm:px-7 sm:text-base"
               >
                 <CalendarDays size={18} />
                 Réserver une table
@@ -78,14 +77,13 @@ const Home = () => {
           </div>
         </div>
 
-        {/* AVANTAGES */}
-        <div className="relative z-10 w-full px-4 pb-8 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-7 lg:px-12 lg:pb-0">
+        <div className="relative z-10 w-full  pb-8   sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-7 lg:px-12 py-8 lg:pb-0">
           <div className="mx-auto max-w-7xl">
             <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-6 md:grid-cols-4 md:divide-x md:divide-[#FDB913]/30">
               {features.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="flex flex-col items-center gap-2 text-center sm:gap-3"
+                  className="flex flex-col items-center  gap-2 text-center sm:gap-3"
                 >
                   <span className="grid h-11 w-11 place-items-center rounded-full border border-[#FDB913]/70 bg-black/40 text-[#FDB913] sm:h-14 sm:w-14">
                     <Icon size={22} />
@@ -429,6 +427,179 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* ================= SECTION CONTACT ================= */}
+      <section
+        id="contact"
+        className="bg-[#FBF7EF] px-5 py-20 sm:px-8 lg:px-[8%]"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* TITRE */}
+          <div className="mb-14 text-center">
+            <span className="text-sm font-bold uppercase tracking-[3px] text-[#C08A00]">
+              Restons en contact
+            </span>
+
+            <h2 className="mt-3 text-3xl font-bold text-[#17130D] sm:text-4xl">
+              Contactez-nous
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
+              Une question, une réservation ou une demande particulière ? Notre
+              équipe est à votre écoute pour vous accompagner.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">
+            {/* INFORMATIONS DU RESTAURANT */}
+            <div className="space-y-6 lg:col-span-2">
+              <div className="rounded-2xl bg-[#17130D] p-8 text-white shadow-xl">
+                <h3 className="mb-8 text-2xl font-bold">Nos coordonnées</h3>
+
+                <div className="space-y-7">
+                  <div>
+                    <p className="mb-2 font-semibold text-[#FDB913]">
+                      Notre adresse
+                    </p>
+                    <p className="text-sm leading-6 text-gray-300">
+                      Adresse du restaurant à renseigner.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="mb-2 font-semibold text-[#FDB913]">
+                      Téléphone
+                    </p>
+                    <p className="text-sm text-gray-300">
+                      Numéro à renseigner.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="mb-2 font-semibold text-[#FDB913]">
+                      Adresse email
+                    </p>
+                    <p className="break-all text-sm text-gray-300">
+                      Email à renseigner.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-9 border-t border-white/10 pt-7">
+                  <p className="mb-3 font-semibold text-[#FDB913]">
+                    Nos réseaux sociaux
+                  </p>
+                  {/* Liens des réseaux sociaux à ajouter ultérieurement */}
+                </div>
+              </div>
+
+              {/* HORAIRES */}
+              <div className="rounded-2xl border border-[#E8DCC5] bg-white p-8">
+                <h3 className="mb-6 text-xl font-bold text-[#17130D]">
+                  Nos horaires
+                </h3>
+
+                <div className="space-y-4 text-sm">
+                  <div className="flex justify-between gap-3 border-b border-gray-100 pb-3">
+                    <span>Lundi - Vendredi</span>
+                    <span className="text-gray-500">À renseigner</span>
+                  </div>
+
+                  <div className="flex justify-between gap-3 border-b border-gray-100 pb-3">
+                    <span>Samedi</span>
+                    <span className="text-gray-500">À renseigner</span>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span>Dimanche</span>
+                    <span className="text-gray-500">À renseigner</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* FORMULAIRE */}
+            <div className="rounded-2xl border border-[#E8DCC5] bg-white p-6 shadow-sm sm:p-9 lg:col-span-3">
+              <h3 className="mb-3 text-2xl font-bold text-[#17130D]">
+                Envoyez-nous un message
+              </h3>
+
+              <p className="mb-8 text-sm leading-6 text-gray-500">
+                Remplissez le formulaire ci-dessous pour nous faire part de vos
+                questions ou demandes.
+              </p>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  alert(
+                    "Formulaire validé. La connexion au serveur reste à configurer.",
+                  );
+                }}
+                className="space-y-6"
+              >
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold">
+                      Votre nom
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Votre nom complet"
+                      required
+                      className="w-full rounded-lg border border-gray-200 bg-[#FBF7EF] px-4 py-3 text-sm outline-none transition focus:border-[#C08A00]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-sm font-semibold">
+                      Votre email
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="exemple@email.com"
+                      required
+                      className="w-full rounded-lg border border-gray-200 bg-[#FBF7EF] px-4 py-3 text-sm outline-none transition focus:border-[#C08A00]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold">
+                    Sujet du message
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex : Demande de renseignement"
+                    required
+                    className="w-full rounded-lg border border-gray-200 bg-[#FBF7EF] px-4 py-3 text-sm outline-none transition focus:border-[#C08A00]"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block text-sm font-semibold">
+                    Votre message
+                  </label>
+                  <textarea
+                    rows="6"
+                    placeholder="Écrivez votre message ici..."
+                    required
+                    className="w-full resize-none rounded-lg border border-gray-200 bg-[#FBF7EF] px-4 py-3 text-sm outline-none transition focus:border-[#C08A00]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full rounded-lg bg-[#FDB913] px-6 py-4 text-sm font-bold text-[#17130D] transition hover:bg-[#E5A400] sm:w-auto"
+                >
+                  Envoyer mon message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* ================= FIN SECTION CONTACT ================= */}
     </main>
   );
 };
