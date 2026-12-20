@@ -121,7 +121,6 @@ const Navbar = () => {
           }`}
           aria-label="Navigation principale"
         >
-          {/* LOGO */}
           <Link to="/" className="flex shrink-0 items-center">
             <img
               src={logo}
@@ -130,7 +129,6 @@ const Navbar = () => {
             />
           </Link>
 
-          {/* LIENS DESKTOP */}
           <ul className="hidden items-center gap-1 lg:flex">
             {links.map((item) => (
               <li key={item.label}>
@@ -160,7 +158,6 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* ACTIONS DESKTOP */}
           <div className="hidden items-center gap-2 lg:flex">
             <button
               type="button"
@@ -191,7 +188,6 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* ACTIONS MOBILE */}
           <div className="flex items-center gap-1 lg:hidden">
             <button
               type="button"
@@ -222,7 +218,6 @@ const Navbar = () => {
           </div>
         </nav>
 
-        {/* BARRE DE RECHERCHE */}
         <div
           className={`overflow-hidden transition-all duration-300 ${
             searchOpen ? "mt-3 max-h-24 opacity-100" : "mt-0 max-h-0 opacity-0"
@@ -252,7 +247,6 @@ const Navbar = () => {
           </form>
         </div>
 
-        {/* MENU MOBILE */}
         <div
           className={`mt-2 overflow-hidden rounded-2xl border border-[#C08A00]/20 bg-white shadow-xl transition-all duration-300 lg:hidden ${
             open

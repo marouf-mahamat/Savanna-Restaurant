@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router";
-
 import DishesCard from "./DishesCard";
 
 import {
@@ -98,8 +97,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      {/* ================= SPÉCIALITÉS ================= */}
       <section id="menu" className="bg-[#FBF7EF] py-14 sm:py-18 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
           <div className="mb-8 sm:mb-10">
@@ -121,7 +118,6 @@ const Home = () => {
         <DishesCard />
       </section>
 
-      {/* ================= À PROPOS ================= */}
       <section
         id="apropos"
         className="scroll-mt-24 overflow-hidden bg-[#FAF7F0] py-14 sm:py-20 lg:py-24"
@@ -215,7 +211,6 @@ const Home = () => {
                 repas en une belle expérience.
               </p>
 
-              {/* VALEURS */}
               <div className="mt-7 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:mt-8 sm:gap-4">
                 {features.map(({ icon: Icon, label }) => (
                   <div
@@ -233,7 +228,6 @@ const Home = () => {
                 ))}
               </div>
 
-              {/* BOUTONS */}
               <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row sm:mt-9">
                 <Link
                   to="/menu"
@@ -254,7 +248,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* SLOGAN */}
           <div className="mt-14 rounded-2xl bg-[#17130D] px-5 py-10 text-center shadow-xl sm:mt-20 sm:rounded-3xl sm:px-10 sm:py-14 lg:mt-24 lg:px-12 lg:py-16">
             <span className="text-[10px] font-semibold uppercase tracking-[3px] text-[#FDB913] sm:text-sm sm:tracking-[4px]">
               Savana Restaurant
@@ -272,7 +265,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ================= NOTRE ÉQUIPE ================= */}
       <section
         id="equipe"
         className="scroll-mt-24 bg-white py-14 sm:py-20 lg:py-24"
@@ -297,7 +289,6 @@ const Home = () => {
             </p>
           </div>
 
-          {/* CARTES ÉQUIPE */}
           <div className="grid gap-5 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
             {/* CARTE 1 */}
             <div className="group overflow-hidden rounded-2xl bg-[#FAF7F0] shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-xl">
@@ -332,7 +323,6 @@ const Home = () => {
               </div>
             </div>
 
-            {/* CARTE 2 */}
             <div className="group overflow-hidden rounded-2xl bg-[#FAF7F0] shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-xl">
               <div className="relative h-64 overflow-hidden sm:h-[350px]">
                 <img
@@ -364,7 +354,6 @@ const Home = () => {
               </div>
             </div>
 
-            {/* CARTE 3 */}
             <div className="group overflow-hidden rounded-2xl bg-[#FAF7F0] shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-xl md:col-span-2 lg:col-span-1">
               <div className="relative h-64 overflow-hidden sm:h-[350px]">
                 <img
@@ -398,7 +387,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* ENGAGEMENT */}
           <div className="relative mt-12 overflow-hidden rounded-2xl bg-[#17130D] px-5 py-10 text-center sm:mt-16 sm:rounded-3xl sm:px-10 sm:py-14 lg:mt-20 lg:px-12 lg:py-16">
             <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full border-[20px] border-[#FDB913]/10 sm:h-64 sm:w-64 sm:border-[30px]" />
 
@@ -428,7 +416,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ================= SECTION CONTACT ================= */}
       <section
         id="contact"
         className="bg-[#FBF7EF] px-5 py-20 sm:px-8 lg:px-[8%]"
@@ -518,7 +505,6 @@ const Home = () => {
               </div>
             </div>
 
-            {/* FORMULAIRE */}
             <div className="rounded-2xl border border-[#E8DCC5] bg-white p-6 shadow-sm sm:p-9 lg:col-span-3">
               <h3 className="mb-3 text-2xl font-bold text-[#17130D]">
                 Envoyez-nous un message
@@ -599,7 +585,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-      {/* ================= FIN SECTION CONTACT ================= */}
     </main>
   );
 };

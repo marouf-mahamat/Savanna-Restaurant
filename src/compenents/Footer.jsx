@@ -12,7 +12,6 @@ const Footer = () => {
 
       <div className="mx-auto max-w-7xl px-[6%] pt-16 pb-8">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {/* COLONNE 1 : LOGO ET PRESENTATION */}
           <div>
             <h2 className="mb-5 text-2xl font-bold tracking-wide">
               SAVANA<span className="text-[#FDB913]">.</span>
@@ -27,6 +26,8 @@ const Footer = () => {
             {/* Réseaux sociaux : emplacements à compléter */}
             <div className="flex gap-4">
               {/* Ajouter ici les liens et icônes Facebook, Instagram, etc. */}
+              icon facebook <br />
+              icon instagram
             </div>
           </div>
 
@@ -152,20 +153,6 @@ const Footer = () => {
             © {new Date().getFullYear()} Savana Restaurant. Tous droits
             réservés.
           </p>
-
-          <div className="flex flex-wrap justify-center gap-5 text-xs text-gray-500">
-            <a href="/#accueil" className="transition hover:text-[#FDB913]">
-              Accueil
-            </a>
-
-            <a href="/#apropos" className="transition hover:text-[#FDB913]">
-              À propos
-            </a>
-
-            <a href="#contact" className="transition hover:text-[#FDB913]">
-              Contact
-            </a>
-          </div>
 
           <a
             href="/#accueil"
