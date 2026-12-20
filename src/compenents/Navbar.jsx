@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { NavLink, Link, useLocation, useNavigate } from "react-router";
-import { Search, ShoppingCart, X } from "lucide-react";
+import { Search, ShoppingCart, X, Menu } from "lucide-react";
 import logo from "../assets/images/savana-logo.png";
 
 const links = [
@@ -8,7 +8,7 @@ const links = [
   { label: "Menu", href: "/menu" },
   { label: "À propos", href: "/#apropos", anchor: true },
   { label: "Réservation", href: "/reservation" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#contact", anchor: true },
 ];
 
 const Navbar = () => {
@@ -25,70 +25,75 @@ const Navbar = () => {
   // Gestion du scroll
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      setScrolled(window.scrollY > 20);
     };
 
     onScroll();
 
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Gestion de la recherche et de Escape
   useEffect(() => {
-    if (searchOpen) {
-      inputRef.current?.focus();
-    }
+    if (searchOpen) inputRef.current?.focus();
 
     const onKey = (e) => {
       if (e.key === "Escape") {
         setSearchOpen(false);
+        setOpen(false);
       }
     };
 
     window.addEventListener("keydown", onKey);
 
-    return () => {
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [searchOpen]);
 
-  // Fermer le menu mobile au changement de route
+  // Fermeture du menu mobile au changement de route
   useEffect(() => {
     setOpen(false);
+    setSearchOpen(false);
   }, [location.pathname, location.hash]);
 
-  // Gestion de l'ancre À propos
+  // Navigation vers les ancres
   useEffect(() => {
-    if (location.pathname === "/" && location.hash === "#apropos") {
+    if (location.pathname === "/" && location.hash) {
+      const id = location.hash.slice(1);
+
       requestAnimationFrame(() => {
-        document.getElementById("apropos")?.scrollIntoView({
+        document.getElementById(id)?.scrollIntoView({
           behavior: "smooth",
+          block: "start",
         });
       });
     }
   }, [location.pathname, location.hash]);
 
-  const handleAboutClick = (e) => {
+  const handleAnchorClick = (e, href) => {
     e.preventDefault();
 
     setOpen(false);
+    setSearchOpen(false);
 
-    if (location.pathname === "/" && location.hash === "#apropos") {
-      document.getElementById("apropos")?.scrollIntoView({
-        behavior: "smooth",
+    if (location.pathname === "/") {
+      const id = href.split("#")[1];
+
+      navigate(href);
+
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       });
     } else {
-      navigate("/#apropos");
+      navigate(href);
     }
   };
 
-  // Gestion de la recherche
+  // Recherche
   const handleSearch = (e) => {
     e.preventDefault();
 
@@ -97,251 +102,203 @@ const Navbar = () => {
     console.log("Recherche :", query);
   };
 
-  // Style des liens desktop
+  // Style des liens
   const getLinkClass = ({ isActive }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium
-    transition-colors duration-300
-    hover:text-[#FDB913]
-    ${isActive ? "text-[#FDB913]" : scrolled ? "text-black" : "text-white"}`;
+    `rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300
+    hover:text-[#C08A00]
+    ${isActive ? "text-[#C08A00]" : "text-[#211B12]"}`;
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full px-[8%]">
-      {/* NAVBAR */}
-      <nav
-        className={`mx-auto mt-6 flex h-20 items-center justify-between
-        rounded-2xl border border-[#C08A00]/60 px-6 sm:px-8
-        shadow-xl transition-all duration-500
-        ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-xl"
-            : "bg-white/10 backdrop-blur-md"
-        }`}
-        aria-label="Navigation principale"
-      >
-        {/* LOGO */}
-        <Link to="/" className="flex items-center">
-          <img
-            src={logo}
-            alt="Savana Restaurant"
-            className="h-14 w-auto object-contain"
-          />
-        </Link>
-
-        {/* LIENS DESKTOP */}
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <li key={l.label}>
-              {l.anchor ? (
-                <a
-                  href={l.href}
-                  onClick={handleAboutClick}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium
-                  transition-colors duration-300
-                  hover:text-[#FDB913]
-                  ${
-                    location.hash === "#apropos"
-                      ? "text-[#FDB913]"
-                      : scrolled
-                        ? "text-black"
-                        : "text-white"
-                  }`}
-                >
-                  {l.label}
-                </a>
-              ) : (
-                <NavLink
-                  to={l.href}
-                  end={l.href === "/"}
-                  className={getLinkClass}
-                >
-                  {l.label}
-                </NavLink>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        {/* ACTIONS DESKTOP */}
-        <div className="hidden items-center gap-2 md:flex">
-          {/* RECHERCHE */}
-          <button
-            type="button"
-            onClick={() => setSearchOpen((s) => !s)}
-            aria-label={searchOpen ? "Fermer la recherche" : "Rechercher"}
-            aria-expanded={searchOpen}
-            className={`cursor-pointer rounded-lg px-3 py-2
-            transition-colors duration-300
-            hover:text-[#FDB913]
-            ${scrolled ? "text-black" : "text-white"}`}
-          >
-            {searchOpen ? <X /> : <Search />}
-          </button>
-
-          {/* PANIER */}
-          <Link
-            to="/panier"
-            aria-label="Panier"
-            className={`relative rounded-lg px-3 py-2
-            transition-colors duration-300
-            hover:text-[#FDB913]
-            ${scrolled ? "text-black" : "text-white"}`}
-          >
-            <ShoppingCart />
-
-            <span
-              className="absolute right-1 top-0 grid h-5 w-5
-              place-items-center rounded-full
-              bg-red-600 text-xs font-bold text-white"
-            ></span>
-          </Link>
-        </div>
-
-        {/* ACTIONS MOBILE */}
-        <div className="flex items-center gap-1 md:hidden">
-          {/* RECHERCHE MOBILE */}
-          <button
-            type="button"
-            onClick={() => setSearchOpen((s) => !s)}
-            aria-label={searchOpen ? "Fermer la recherche" : "Rechercher"}
-            aria-expanded={searchOpen}
-            className={`grid h-10 w-10 cursor-pointer
-            place-items-center rounded-lg
-            transition-colors duration-300
-            ${
-              scrolled
-                ? "text-black hover:bg-white/95"
-                : "text-white hover:bg-white/95"
-            }`}
-          >
-            {searchOpen ? <X size={22} /> : <Search size={22} />}
-          </button>
-
-          {/* MENU MOBILE */}
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            className={`grid h-10 w-10 cursor-pointer
-            place-items-center rounded-lg
-            transition-colors duration-300
-            ${
-              scrolled
-                ? "text-black hover:bg-white/95"
-                : "text-white hover:bg-white/95"
-            }`}
-          >
-            {open ? (
-              <X size={22} />
-            ) : (
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M4 7h16" />
-                <path d="M4 12h16" />
-                <path d="M4 17h16" />
-              </svg>
-            )}
-          </button>
-        </div>
-      </nav>
-
-      {/* BARRE DE RECHERCHE */}
-      <div
-        className={`overflow-hidden transition-all duration-300
-        ${searchOpen ? "mt-3 max-h-24 opacity-100" : "max-h-0 opacity-0"}`}
-      >
-        <form
-          onSubmit={handleSearch}
-          className="mx-auto flex items-center gap-2
-          rounded-2xl border border-[#C08A00]/50
-          bg-white/95 px-4 py-3
-          shadow-xl backdrop-blur-xl"
+    <header className="fixed inset-x-0 top-0 z-50 px-4 sm:px-[8%] lg:px-8">
+      <div className="mx-auto max-w-7xl pt-4 sm:pt-5">
+        {/* NAVBAR */}
+        <nav
+          className={`flex h-[72px] items-center justify-between rounded-2xl border px-4 shadow-lg transition-all duration-300 sm:px-6
+          ${
+            scrolled
+              ? "border-[#C08A00]/20 bg-white/95 shadow-black/10 backdrop-blur-xl"
+              : "border-white/30 bg-white/85 backdrop-blur-xl"
+          }`}
+          aria-label="Navigation principale"
         >
-          <Search size={20} className="text-[#FDB913]" />
+          {/* LOGO */}
+          <Link to="/" className="flex shrink-0 items-center">
+            <img
+              src={logo}
+              alt="Savana Restaurant"
+              className="h-12 w-auto object-contain sm:h-14"
+            />
+          </Link>
 
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher un plat, une boisson..."
-            className="w-full bg-transparent text-sm
-            text-black outline-none
-            placeholder:text-gray-400"
-          />
-
-          <button
-            type="submit"
-            className="cursor-pointer rounded-lg
-            bg-[#FDB913] px-4 py-1.5
-            text-sm font-medium text-[#160D05]
-            transition hover:bg-[#e6a700]"
-          >
-            Rechercher
-          </button>
-        </form>
-      </div>
-
-      {/* MENU MOBILE DÉROULANT */}
-      <div
-        className={`mt-2 grid overflow-hidden rounded-2xl
-        bg-white/95 backdrop-blur-xl
-        transition-all duration-300 md:hidden
-        ${
-          open
-            ? "grid-rows-[1fr] border border-[#C08A00]/40"
-            : "grid-rows-[0fr]"
-        }`}
-      >
-        <div className="min-h-0">
-          <ul className="flex flex-col gap-1 px-4 py-3 sm:px-6">
-            {links.map((l) => (
-              <li key={l.label}>
-                {l.anchor ? (
+          {/* LIENS DESKTOP */}
+          <ul className="hidden items-center gap-1 lg:flex">
+            {links.map((item) => (
+              <li key={item.label}>
+                {item.anchor ? (
                   <a
-                    href={l.href}
-                    onClick={handleAboutClick}
-                    className={`block rounded-lg px-3 py-2.5
-                    text-sm font-medium transition
-                    hover:bg-[#FDB913]/10
-                    hover:text-[#FDB913]
+                    href={item.href}
+                    onClick={(e) => handleAnchorClick(e, item.href)}
+                    className={`rounded-lg px-3 py-2 text-sm font-semibold transition hover:text-[#C08A00]
                     ${
-                      location.hash === "#apropos"
-                        ? "bg-[#FDB913]/10 text-[#FDB913]"
-                        : "text-black"
+                      location.hash === item.href.split("#")[1]
+                        ? "text-[#C08A00]"
+                        : "text-[#211B12]"
                     }`}
                   >
-                    {l.label}
+                    {item.label}
                   </a>
                 ) : (
                   <NavLink
-                    to={l.href}
-                    end={l.href === "/"}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) =>
-                      `block rounded-lg px-3 py-2.5
-                      text-sm font-medium transition
-                      hover:bg-[#FDB913]/10
-                      hover:text-[#FDB913]
-                      ${
-                        isActive
-                          ? "bg-[#FDB913]/10 text-[#FDB913]"
-                          : "text-black"
-                      }`
-                    }
+                    to={item.href}
+                    end={item.href === "/"}
+                    className={getLinkClass}
                   >
-                    {l.label}
+                    {item.label}
                   </NavLink>
                 )}
               </li>
             ))}
+          </ul>
+
+          {/* ACTIONS DESKTOP */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((s) => !s)}
+              aria-label="Rechercher"
+              className="grid h-10 w-10 place-items-center rounded-xl text-[#211B12] transition hover:bg-[#FDB913]/15 hover:text-[#C08A00]"
+            >
+              {searchOpen ? <X size={20} /> : <Search size={20} />}
+            </button>
+
+            <Link
+              to="/panier"
+              aria-label="Panier"
+              className="relative grid h-10 w-10 place-items-center rounded-xl text-[#211B12] transition hover:bg-[#FDB913]/15 hover:text-[#C08A00]"
+            >
+              <ShoppingCart size={21} />
+
+              <span className="absolute right-1 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-[#C08A00] px-1 text-[10px] font-bold text-white">
+                0
+              </span>
+            </Link>
+
+            <Link
+              to="/reservation"
+              className="ml-2 inline-flex items-center justify-center rounded-full bg-[#C08A00] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#17130D]"
+            >
+              Réserver
+            </Link>
+          </div>
+
+          {/* ACTIONS MOBILE */}
+          <div className="flex items-center gap-1 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setSearchOpen((s) => !s)}
+              aria-label="Rechercher"
+              className="grid h-10 w-10 place-items-center rounded-xl text-[#211B12] transition hover:bg-[#FDB913]/15"
+            >
+              {searchOpen ? <X size={21} /> : <Search size={21} />}
+            </button>
+
+            <Link
+              to="/panier"
+              aria-label="Panier"
+              className="grid h-10 w-10 place-items-center rounded-xl text-[#211B12] transition hover:bg-[#FDB913]/15"
+            >
+              <ShoppingCart size={21} />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-expanded={open}
+              className="grid h-10 w-10 place-items-center rounded-xl text-[#211B12] transition hover:bg-[#FDB913]/15"
+            >
+              {open ? <X size={23} /> : <Menu size={23} />}
+            </button>
+          </div>
+        </nav>
+
+        {/* BARRE DE RECHERCHE */}
+        <div
+          className={`overflow-hidden transition-all duration-300 ${
+            searchOpen ? "mt-3 max-h-24 opacity-100" : "mt-0 max-h-0 opacity-0"
+          }`}
+        >
+          <form
+            onSubmit={handleSearch}
+            className="flex items-center gap-3 rounded-2xl border border-[#C08A00]/20 bg-white p-3 shadow-xl"
+          >
+            <Search size={20} className="shrink-0 text-[#C08A00]" />
+
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Rechercher un plat, une boisson..."
+              className="min-w-0 flex-1 bg-transparent text-sm text-black outline-none placeholder:text-gray-400"
+            />
+
+            <button
+              type="submit"
+              className="rounded-xl bg-[#C08A00] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17130D]"
+            >
+              Rechercher
+            </button>
+          </form>
+        </div>
+
+        {/* MENU MOBILE */}
+        <div
+          className={`mt-2 overflow-hidden rounded-2xl border border-[#C08A00]/20 bg-white shadow-xl transition-all duration-300 lg:hidden ${
+            open
+              ? "max-h-96 opacity-100"
+              : "pointer-events-none max-h-0 border-transparent opacity-0"
+          }`}
+        >
+          <ul className="flex flex-col gap-1 p-3">
+            {links.map((item) => (
+              <li key={item.label}>
+                {item.anchor ? (
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleAnchorClick(e, item.href)}
+                    className="block rounded-xl px-4 py-3 text-sm font-semibold text-[#211B12] transition hover:bg-[#FDB913]/15 hover:text-[#C08A00]"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <NavLink
+                    to={item.href}
+                    end={item.href === "/"}
+                    onClick={() => setOpen(false)}
+                    className={({ isActive }) =>
+                      `block rounded-xl px-4 py-3 text-sm font-semibold transition hover:bg-[#FDB913]/15 ${
+                        isActive
+                          ? "bg-[#FDB913]/15 text-[#C08A00]"
+                          : "text-[#211B12]"
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                )}
+              </li>
+            ))}
+
+            <li className="pt-2">
+              <Link
+                to="/reservation"
+                onClick={() => setOpen(false)}
+                className="block rounded-xl bg-[#C08A00] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-[#17130D]"
+              >
+                Réserver une table
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

@@ -2,36 +2,34 @@ import { Routes, Route } from "react-router";
 
 import Navbar from "./compenents/Navbar";
 import Home from "./compenents/Home";
-// import Panier from "./compenents/Panier";
+import Footer from "./compenents/Footer";
 
+// Importe tes pages lorsque tu les actives
 // import Menu from "./pages/Menu";
-// import PlatsPrincip from "./pages/PlatsPrincip";
 // import Reservation from "./pages/Reservation";
 // import Contact from "./pages/Contact";
-// import Commander from "./pages/Commander";
-// import Confirmcommande from "./pages/Confirmcommande";
-// import Mescommande from "./pages/Mescommande";
-// import Avis from "./pages/Avis";
 
 function App() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
+      {/* Navbar */}
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        {/* <Route path="/plats-principaux" element={<PlatsPrincip />} />
-        <Route path="/menu" element={<Menu />} />
-        <Route path="/reservation" element={<Reservation />} />
-        <Route path="/contact" element={<Contact />} />
+      {/* Contenu principal */}
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-        <Route path="/panier" element={<Panier />} />
-        <Route path="/commander" element={<Commander />} />
-        <Route path="/confirmation" element={<Confirmcommande />} />
-        <Route path="/mes-commandes" element={<Mescommande />} />
-        <Route path="/avis" element={<Avis />} /> */}
-      </Routes>
-    </>
+          {/* Active tes routes lorsque tes pages seront prêtes */}
+          {/* <Route path="/Menu" element={<Menu />} /> */}
+          {/* <Route path="/Reservation" element={<Reservation />} /> */}
+          {/* <Route path="/Contact" element={<Contact />} /> */}
+        </Routes>
+      </main>
+
+      {/* Footer */}
+      <Footer />
+    </div>
   );
 }
 
