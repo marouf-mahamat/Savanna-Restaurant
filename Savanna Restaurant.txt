@@ -1,0 +1,321 @@
+Nom provisoire : Savanna Restaurant
+
+
+
+Dashboard admin 
+
+Installer React router Dom
+
+Afficher les plats avec le meilleure prix
+
+Voir touts les plats dispoible
+
+*Lucide react
+*Daisy ui
+
+
+
+Restaurant moderne africain proposant une cuisine locale et internationale dans un cadre élégant.
+
+Le site devra permettre au visiteur de :
+- découvrir le restaurant ;
+- voir les plats ;
+- consulter les prix ;
+- voir les photos ;
+- connaître les horaires ;
+- trouver l'emplacement ;
+- réserver une table ;
+- contacter le restaurant ;
+- accéder rapidement à WhatsApp ;
+- consulter les réseaux sociaux.
+
+
+« Je peux créer votre présence digitale afin que vos clients découvrent votre restaurant, consultent votre menu, voient vos plats, vous localisent et vous contactent directement depuis leur téléphone. »
+
+
+
+const dishes = [
+  {
+    id: 1,
+    name: "Poulet braisé",
+    description: "Poulet braisé accompagné de...",
+    price: 5000,
+    category: "Plats"
+  },
+
+  {
+    id: 2,
+    name: "Brochettes",
+    description: "Brochettes grillées...",
+    price: 3500,
+    category: "Plats"
+  }
+];
+
+
+
+Imaginons que Savana Restaurant possède un restaurant physique et souhaite une application web permettant de :
+- présenter le restaurant ;
+- afficher le menu ;
+- gérer les catégories de plats ;
+- gérer les plats ;
+- gérer les clients ;
+- prendre des commandes ;
+- gérer les détails des commandes ;
+- calculer les montants ;
+- gérer les paiements ;
+- gérer les tables ;
+- gérer les réservations ;
+- gérer les employés ;
+- gérer les utilisateurs administrateurs ;
+- suivre les commandes en cuisine ;
+- gérer les stocks.
+
+
+1.1 Les acteurs
+Nous avons plusieurs acteurs.
+Client
+Le client peut :
+- consulter le menu ;
+- réserver une table ;
+- passer une commande ;
+- payer ;
+- consulter ses commandes.
+Serveur
+Le serveur peut :
+- prendre une commande ;
+- associer une commande à une table ;
+- modifier une commande ;
+- suivre son statut.
+Cuisinier
+Le cuisinier peut :
+- voir les commandes ;
+- voir les plats à préparer ;
+- changer le statut de préparation.
+Administrateur
+L'administrateur peut :
+- gérer les utilisateurs ;
+- gérer les plats ;
+- gérer les catégories ;
+- gérer les tables ;
+- gérer les réservations ;
+- gérer les commandes ;
+- gérer les stocks.
+
+
+Les entite :
+CLIENT
+EMPLOYE
+UTILISATEUR
+CATEGORIE
+PLAT
+TABLE_RESTAURANT
+RESERVATION
+COMMANDE
+LIGNE_COMMANDE
+PAIEMENT
+STOCK
+INGREDIENT
+PLAT_INGREDIENT
+
+
+
+
+
+
+
+
+## Cahier de charge.
+
+Système de commande en ligne : Un users peut commander un plats et lui sera livrer
+[ + Ajouter au panier ]
+{
+  id: 1,
+  name: "Poulet braisé",
+  description: "Poulet braisé accompagné de...",
+  price: 5000,
+  image: "/images/poulet.jpg",
+  category: "plats",
+  available: true
+}
+
+
+┌─────────────────────────────────────┐
+│              MON PANIER              │
+├─────────────────────────────────────┤
+│ Poulet braisé                        │
+│ 5 000 FCFA                           │
+│ [-] 2 [+]              10 000 FCFA   │
+│                                     │
+│ Ndolé                                │
+│ 4 500 FCFA                           │
+│ [-] 1 [+]               4 500 FCFA   │
+├─────────────────────────────────────┤
+│ Sous-total             14 500 FCFA  │
+│ Livraison               1 000 FCFA  │
+│                                     │
+│ TOTAL                  15 500 FCFA  │
+│                                     │
+│       [ PASSER LA COMMANDE ]         │
+└─────────────────────────────────────┘
+
+
+ajouter ;
+supprimer ;
+augmenter la quantité ;
+diminuer la quantité ;
+vider le panier ;
+calculer automatiquement le total.
+DishCard=Carte des plats
+Barre de recherche pour les plats
+
+
+Construire le menu avec filtrage
+
+Menu burger sur mobile
+app mobile avec react native et expo
+
+
+useState
+useEffect
+events
+forms
+conditional rendering
+props
+
+
+
+Base de donnees 
+users
+restaurants
+categories
+dishes
+reservations
+messages
+testimonials
+gallery
+
+
+
+. Créer un dashboard administrateur
+
+┌────────────────────────────────────┐
+│ SAVANA ADMIN                       │
+├──────────────┬─────────────────────┤
+│ Dashboard    │  Total réservations │
+│ Plats        │        125          │
+│ Catégories   │                     │
+│ Réservations │  Réservations       │
+│ Messages     │       aujourd'hui   │
+│ Galerie      │         18          │
+└──────────────┴─────────────────────┘
+Ajouter un plat
+Modifier un plat
+Supprimer un plat
+Modifier le prix
+Ajouter une image
+Voir les réservations
+Accepter/refuser une réservation
+Lire les messages
+
+
+
+
+Et surtout :
+- validation côté frontend ;
+- validation côté backend ;
+- gestion des erreurs ;
+- protection des routes ;
+- authentification ;
+- gestion des rôles ;
+- variables d'environnement ;
+- mots de passe hashés.
+
+20. SEO
+<title>
+<meta description>
+headings
+alt images
+URLs
+structured data
+performance
+
+S'inspirer de mon projets De openclasseRoom sur React
+
+
+
+
+PHASE 5 — DATABASE
+│
+├── Users
+├── Categories
+├── Dishes
+├── Orders
+├── OrderItems
+└── Payments
+
+
+
+PHASE 1 — CONCEPTION
+│
+├── Cahier des charges
+├── Fonctionnalités
+├── Parcours utilisateur
+├── Wireframes
+├── MCD
+├── MLD
+└── Dictionnaire de données
+
+PHASE 2 — DESIGN
+│
+├── Identité Savana
+├── Maquette
+├── Responsive
+└── UI Components
+
+PHASE 3 — FRONTEND
+│
+├── React
+├── Routing
+├── Components
+├── Menu
+├── Filtrage
+├── Panier
+├── Checkout
+└── Confirmation
+
+PHASE 4 — BACKEND
+│
+├── Node.js
+├── Express
+├── Routes
+├── Controllers
+├── Models
+├── Validation
+└── API
+
+PHASE 5 — DATABASE
+│
+├── Users
+├── Categories
+├── Dishes
+├── Orders
+├── OrderItems
+└── Payments
+
+PHASE 6 — ADMIN
+│
+├── Dashboard
+├── Gestion des plats
+├── Gestion des commandes
+├── Gestion des clients
+└── Statistiques
+
+PHASE 7 — PRODUCTION
+│
+├── Authentification
+├── Sécurité
+├── SEO
+├── Performance
+├── Tests
+└── Déploiement
