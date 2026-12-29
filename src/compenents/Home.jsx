@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 import DishesCard from "./DishesCard";
 
@@ -8,12 +7,12 @@ import {
   ChefHat,
   ConciergeBell,
   Gem,
-  UtensilsCrossed,
   Users,
+  UtensilsCrossed,
 } from "lucide-react";
 
-import heroImg from "../assets/images/plat2.png";
 import teamImg from "../assets/images/chef-savana.jpg";
+import heroImg from "../assets/images/plat2.png";
 
 const features = [
   { icon: ChefHat, label: "Cuisine authentique" },
