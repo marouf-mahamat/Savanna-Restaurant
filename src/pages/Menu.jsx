@@ -1,4 +1,5 @@
 import heroImg from "../assets/images/plat2.png";
+import CardMenu from "../compenents/CardMenu";
 
 const Menu = ({ h1, p }) => {
   return (
@@ -6,7 +7,7 @@ const Menu = ({ h1, p }) => {
       {" "}
       <section
         id="accueil"
-        className="relative flex min-h-[760px] flex-col justify-center overflow-hidden bg-black pt-24 sm:min-h-[820px] lg:min-h-screen lg:pt-20"
+        className="relative flex min-h-[200px] flex-col justify-center overflow-hidden bg-black pt-24 sm:min-h-[300px] lg:min-h-[450px] lg:pt-20"
       >
         <img
           src={heroImg}
@@ -30,7 +31,7 @@ const Menu = ({ h1, p }) => {
         </div>
       </section>
       <section>
-        <div>div card</div>
+        <CardMenu />
       </section>
     </>
   );

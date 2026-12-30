@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
-import { cardishes } from "../data/data.js";
 import heroImg from "../assets/images/plat6.jpg";
+import { cardishes } from "../data/data.js";
 
-import { ShoppingCart, ArrowRight } from "lucide-react";
+import { ArrowRight, ShoppingCart } from "lucide-react";
 
 const DishesCard = () => {
   const [showAll, setShowAll] = useState(false);
